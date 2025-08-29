@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tienda de vip BP</title>
+    <link rel="stylesheet" href="misestilos.css">
+    <link rel="shortcut icon" href="img/logo.png" type="image/x-icon">
+</head>
+<body class="body">
+
+    <header class="header">
+        <h1 class="header__titulo">Compra VIP - Bermudez Power RP</h1>
+    </header>
+
+    <main class="main">
+        <section class="seccion seccion--vip">
+            <h2 class="seccion__titulo">Elige tu VIP</h2>
+            <p class="seccion__texto">Mejora tu experiencia en nuestro servidor con beneficios exclusivos</p>
+
+            <div class="cards">
+                <!-- VIP Básico -->
+                <div class="card">
+                    <h3 class="card__titulo">VIP Básico</h3>
+                    <p class="card__texto">Panel vip por 2 semanas con; panel vip, vehiculos, casas y 5 Millones</p>
+                    <p class="card__precio">$3 USD</p>
+
+                </div>
+
+                <!-- VIP Avanzado -->
+                <div class="card">
+                    <h3 class="card__titulo">VIP Avanzado</h3>
+                    <p class="card__texto">Panel vip por 3 semanas con; panel vip, vehiculos, casas y 10 Millones</p>
+                    <p class="card__precio">$5 USD</p>
+       
+                </div>
+
+                <!-- VIP Elite -->
+                <div class="card">
+                    <h3 class="card__titulo">VIP Elite</h3>
+                    <p class="card__texto">Panel vip por 30 dias con; panel vip, vehiculos, casas y 15 Millones</p>
+                    <p class="card__precio">$10 USD</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="seccion seccion--formulario">
+            <h2 class="seccion__titulo">Formulario de Compra</h2>
+            <form class="formulario" id="form-vip">
+                <label class="formulario__label" for="nombre">Nombre de usuario:</label>
+                <input class="formulario__input" type="text" id="nombre" placeholder="Tu nick en el server">
+
+                <label class="formulario__label" for="Discord">Discord:</label>
+                 <input class="formulario__input" type="text" id="discord" placeholder="Tu Discord">
+
+
+                <label class="formulario__label" for="vip">Selecciona VIP:</label>
+                <select class="formulario__input" id="vip">
+                    <option value="basico">VIP Básico</option>
+                    <option value="avanzado">VIP Avanzado</option>
+                    <option value="elite">VIP Elite</option>
+                </select>
+
+                <button type="submit" class="btn btn--enviar">Comprar VIP</button>
+            </form>
+        </section>
+    </main>
+
+
+    <footer class="footer">
+        <p class="footer__texto">© 2025 Bermudez Power RP - Todos los derechos reservados</p>
+    </footer>
+
+</body>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const form = document.getElementById("form-vip");
+
+  form.addEventListener("submit", async function (e) {
+    e.preventDefault();
+
+    const nombre = document.getElementById("nombre").value.trim();
+    const discordId = document.getElementById("discord").value.trim();
+    const vip = document.getElementById("vip").value;
+
+    if (!nombre || !discordId || !vip) {
+      alert("Completa todos los campos antes de enviar.");
+      return;
+    }
+
+    const webhookURL = "https://discordapp.com/api/webhooks/1410756285456056430/Xh63kLk4DEtWOuueE7zyfKqHx3_FEUa8VuRkDLfuDJEQ2xopFfZCK_XGllvDX9YW5rCi";
+
+    const payload = {
+      embeds: [
+        {
+          title: "💎 Nueva compra VIP",
+          color: 16711680,
+          fields: [
+            { name: "👤 Usuario", value: nombre, inline: true },
+            { name: "🎮 Discord", value: discordId, inline: true },
+            { name: "⭐ VIP elegido", value: vip, inline: false }
+          ],
+          timestamp: new Date(),
+          footer: { text: "Compra VIP | Bermudez Power RP" }
+        }
+      ]
+    };
+
+    try {
+      const resp = await fetch(webhookURL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+
+      if (resp.ok) {
+        alert("¡Compra enviada al canal de Discord!");
+        form.reset();
+      } else {
+        alert("Error al enviar el formulario. Revisa la consola.");
+      }
+    } catch (err) {
+      console.error(err);
+      alert("No se pudo conectar con Discord.");
+    }
+  });
+});
+</script>
+
+
+</html>
